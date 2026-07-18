@@ -4,7 +4,7 @@ import { designers } from '../data/designers';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { StarRating } from '../components/common/StarRating';
 import { Button } from '../components/common/Button';
-import { formatUSD } from '../lib/currency';
+import { formatINR } from '../lib/currency';
 
 export default function DesignStudioView() {
   const [bookedId, setBookedId] = useState<string | null>(null);
@@ -66,7 +66,7 @@ export default function DesignStudioView() {
             <div className="flex items-center justify-between mt-5">
               <div>
                 <p className="text-[10px] uppercase tracking-eyebrow text-taupe-600">Consultation</p>
-                <p className="font-semibold">{formatUSD(designer.fee)}</p>
+                <p className="font-semibold">{formatINR(designer.fee)}</p>
               </div>
               <Button
                 variant={bookedId === designer.id ? 'secondary' : 'primary'}

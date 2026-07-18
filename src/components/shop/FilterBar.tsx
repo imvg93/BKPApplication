@@ -31,7 +31,7 @@ export function FilterBar() {
   if (category) activeFilters.push({ key: 'category', label: category });
   if (style) activeFilters.push({ key: 'style', label: style });
   if (material) activeFilters.push({ key: 'material', label: material });
-  if (priceRange) activeFilters.push({ key: 'price', label: `$${priceRange}` });
+  if (priceRange) activeFilters.push({ key: 'price', label: `₹${priceRange}` });
 
   const selectClass =
     'w-full px-3 py-2.5 bg-ivory border border-stone-300 text-charcoal rounded-none text-sm font-sans';
@@ -137,10 +137,10 @@ export function FilterBar() {
               className={selectClass}
             >
               <option value="">All Prices</option>
-              <option value="0-500">Under $500</option>
-              <option value="500-1000">$500 - $1,000</option>
-              <option value="1000-2000">$1,000 - $2,000</option>
-              <option value="2000+">$2,000+</option>
+              <option value="0-40000">Under ₹40,000</option>
+              <option value="40000-80000">₹40,000 - ₹80,000</option>
+              <option value="80000-160000">₹80,000 - ₹1,60,000</option>
+              <option value="160000+">₹1,60,000+</option>
             </select>
           </div>
         </div>

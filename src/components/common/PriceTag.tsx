@@ -1,4 +1,4 @@
-import { formatUSD } from '../../lib/currency';
+import { formatINR } from '../../lib/currency';
 
 interface PriceTagProps {
   price: number;
@@ -12,5 +12,5 @@ export function PriceTag({ price, size = 'md' }: PriceTagProps) {
     lg: 'text-2xl font-semibold',
   };
 
-  return <span className={`font-sans ${sizeClasses[size]}`}>{formatUSD(price)}</span>;
+  return <span className={`font-sans ${sizeClasses[size]}`}>{formatINR(price)}</span>;
 }

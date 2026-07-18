@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { PriceTag } from '../common/PriceTag';
 import { Button } from '../common/Button';
-import { formatUSD } from '../../lib/currency';
+import { formatINR } from '../../lib/currency';
 
 export function CartSummary() {
   const { subtotal, shippingEstimate, total, itemCount } = useCart();
@@ -19,7 +19,7 @@ export function CartSummary() {
         <div className="flex justify-between">
           <span className="text-taupe-600">Est. Shipping</span>
           <span className="font-medium">
-            {shippingEstimate === 0 ? 'Free' : formatUSD(shippingEstimate)}
+            {shippingEstimate === 0 ? 'Free' : formatINR(shippingEstimate)}
           </span>
         </div>
       </div>

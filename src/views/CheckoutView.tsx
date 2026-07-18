@@ -6,7 +6,7 @@ import { products } from '../data/products';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { Button } from '../components/common/Button';
 import { PriceTag } from '../components/common/PriceTag';
-import { formatUSD } from '../lib/currency';
+import { formatINR } from '../lib/currency';
 
 interface FieldProps {
   label: string;
@@ -147,12 +147,12 @@ export default function CheckoutView() {
           <div className="space-y-2.5 border-b border-stone-300 pb-5 text-sm">
             <div className="flex justify-between">
               <span className="text-taupe-600">Subtotal ({itemCount} items)</span>
-              <span className="font-medium">{formatUSD(subtotal)}</span>
+              <span className="font-medium">{formatINR(subtotal)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-taupe-600">Shipping</span>
               <span className="font-medium">
-                {shippingEstimate === 0 ? 'Free' : formatUSD(shippingEstimate)}
+                {shippingEstimate === 0 ? 'Free' : formatINR(shippingEstimate)}
               </span>
             </div>
           </div>

@@ -20,11 +20,15 @@ export function SplashScreen() {
         phase === 'fade' ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      <img
-        src="/bkplogo.jpg"
-        alt="BKP Homes Furniture logo"
-        className="w-28 h-28 rounded-full object-cover shadow-elegant mb-6 animate-fade-up"
-      />
+      <div className="relative mb-6 animate-fade-up">
+        <div className="absolute -inset-3 rounded-full border-2 border-stone-300 border-t-charcoal animate-spin" />
+        <div className="absolute -inset-3 rounded-full animate-logo-glow" />
+        <img
+          src="/bkplogo.jpg"
+          alt="BKP Homes Furniture logo"
+          className="w-28 h-28 rounded-full object-cover shadow-elegant animate-logo-pulse"
+        />
+      </div>
       <h1 className="font-display text-3xl font-semibold text-charcoal animate-fade-up">
         BKP Homes
       </h1>
