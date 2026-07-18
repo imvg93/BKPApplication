@@ -1,0 +1,17 @@
+{
+  "name": "BKP Homes — Furniture & Interiors",
+  "short_name": "BKP Homes",
+  "description": "Curated furniture shopping, room planning, and interior design services.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FAF7F1",
+  "theme_color": "#FAF7F1",
+  "icons": [
+    {
+      "src": "/bkplogo.jpg",
+      "sizes": "225x225",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
