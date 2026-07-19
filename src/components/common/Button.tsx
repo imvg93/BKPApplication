@@ -18,7 +18,7 @@ export function Button({
     'font-sans font-medium transition-smooth rounded-none border-0 cursor-pointer';
 
   const variantClasses = {
-    primary: 'bg-charcoal text-ivory hover:bg-charcoal-700',
+    primary: 'bg-charcoal text-ivory hover:bg-charcoal-700 btn-shine',
     secondary:
       'border border-charcoal text-charcoal bg-transparent hover:bg-stone-100',
     ghost: 'bg-transparent text-charcoal underline hover:text-taupe-600',

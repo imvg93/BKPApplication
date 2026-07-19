@@ -1,12 +1,15 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { products } from '../data/products';
+import { Product } from '../types/product';
 import { ProductCard } from '../components/shop/ProductCard';
 import { FilterBar } from '../components/shop/FilterBar';
 import { SectionHeading } from '../components/common/SectionHeading';
+import { QuickViewModal } from '../components/product/QuickViewModal';
 
 export default function ShopView() {
   const [searchParams] = useSearchParams();
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   const category = searchParams.get('category') || '';
   const style = searchParams.get('style') || '';
@@ -62,9 +65,16 @@ export default function ShopView() {
       ) : (
         <div className="grid grid-cols-2 gap-x-4 gap-y-6">
           {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
           ))}
         </div>
+      )}
+
+      {quickViewProduct && (
+        <QuickViewModal
+          product={quickViewProduct}
+          onClose={() => setQuickViewProduct(null)}
+        />
       )}
     </div>
   );

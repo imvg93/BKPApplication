@@ -37,17 +37,23 @@ export function BottomTabBar() {
             className="flex flex-col items-center gap-0.5 py-1 active:scale-90 transition-smooth"
           >
             <span
+              id={tab.to === '/cart' ? 'cart-tab-icon' : undefined}
               className={`relative px-4 py-1 rounded-full transition-smooth ${
                 active ? 'bg-stone-300/70' : ''
               }`}
             >
-              <Icon
-                size={21}
-                strokeWidth={active ? 2.4 : 1.8}
-                className={active ? 'text-charcoal' : 'text-taupe-600'}
-              />
+              <span key={tab.to === '/cart' ? `icon-${itemCount}` : tab.to} className={tab.to === '/cart' && itemCount > 0 ? 'inline-flex animate-tab-jump' : 'inline-flex'}>
+                <Icon
+                  size={21}
+                  strokeWidth={active ? 2.4 : 1.8}
+                  className={active ? 'text-charcoal' : 'text-taupe-600'}
+                />
+              </span>
               {tab.to === '/cart' && itemCount > 0 && (
-                <span className="absolute -top-0.5 right-1 bg-charcoal text-ivory text-[9px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">
+                <span
+                  key={itemCount}
+                  className="absolute -top-0.5 right-1 bg-charcoal text-ivory text-[9px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center animate-badge-pop"
+                >
                   {itemCount}
                 </span>
               )}

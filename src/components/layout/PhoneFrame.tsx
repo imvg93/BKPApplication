@@ -80,7 +80,10 @@ export function PhoneFrame({ children }: PhoneFrameProps) {
         <div className="hidden md:block absolute -right-[2px] top-44 w-[3px] h-20 bg-[#2a2521] rounded-r" />
 
         {/* Screen — transform makes it the containing block for fixed overlays */}
-        <div className="relative transform-gpu flex flex-col bg-ivory overflow-hidden h-[100dvh] w-full md:w-[390px] md:h-[min(844px,calc(100vh-3.5rem))] md:rounded-[2.8rem]">
+        <div
+          id="phone-screen"
+          className="relative transform-gpu flex flex-col bg-ivory overflow-hidden h-[100dvh] w-full md:w-[390px] md:h-[min(844px,calc(100vh-3.5rem))] md:rounded-[2.8rem]"
+        >
           <div className="hidden md:block flex-shrink-0">
             <StatusBar />
           </div>

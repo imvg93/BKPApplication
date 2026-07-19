@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { useState, RefObject } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ImageWithSkeleton } from '../common/ImageWithSkeleton';
 
 interface ProductGalleryProps {
   images: string[];
   productName: string;
+  mainImageRef?: RefObject<HTMLImageElement | null>;
 }
 
-export function ProductGallery({ images, productName }: ProductGalleryProps) {
+export function ProductGallery({ images, productName, mainImageRef }: ProductGalleryProps) {
   const [mainIndex, setMainIndex] = useState(0);
 
   const goToPrevious = () => {
@@ -20,10 +22,13 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   return (
     <div className="space-y-4">
       <div className="relative bg-stone-100 aspect-square overflow-hidden rounded-sm group">
-        <img
+        <ImageWithSkeleton
+          ref={mainImageRef}
           src={images[mainIndex]}
           alt={productName}
+          wrapperClassName="w-full h-full"
           className="w-full h-full object-cover"
+          loading="eager"
         />
         {images.length > 1 && (
           <>

@@ -1,20 +1,24 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft, Check } from 'lucide-react';
 import { products } from '../data/products';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 import { ProductGallery } from '../components/product/ProductGallery';
 import { SwatchSelector } from '../components/product/SwatchSelector';
 import { ARPreview } from '../components/product/ARPreview';
 import { PriceTag } from '../components/common/PriceTag';
 import { Tag } from '../components/common/Tag';
 import { Button } from '../components/common/Button';
+import { flyToCart } from '../lib/flyToCart';
 
 export default function ProductDetailView() {
   const { id } = useParams<{ id: string }>();
   const product = products.find((p) => p.id === id);
   const { addItem } = useCart();
+  const { showToast } = useToast();
   const navigate = useNavigate();
+  const mainImageRef = useRef<HTMLImageElement>(null);
 
   const [selectedColor, setSelectedColor] = useState(product?.swatches[0]?.name || '');
   const [quantity, setQuantity] = useState(1);
@@ -33,8 +37,13 @@ export default function ProductDetailView() {
   }
 
   const handleAddToCart = () => {
+    const cartIcon = document.getElementById('cart-tab-icon');
+    if (mainImageRef.current && cartIcon) {
+      flyToCart(mainImageRef.current, cartIcon);
+    }
     addItem(product.id, selectedColor, quantity);
     setAddedToCart(true);
+    showToast(`${product.name} added to cart`);
     setTimeout(() => setAddedToCart(false), 2000);
   };
 
@@ -50,7 +59,11 @@ export default function ProductDetailView() {
       </div>
 
       <div className="px-5">
-        <ProductGallery images={product.galleryImages} productName={product.name} />
+        <ProductGallery
+          images={product.galleryImages}
+          productName={product.name}
+          mainImageRef={mainImageRef}
+        />
       </div>
 
       <div className="px-5 mt-6 space-y-6">
